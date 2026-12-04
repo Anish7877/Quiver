@@ -751,7 +751,7 @@ auto CommandLineHandler::pause(std::span<std::string> args) -> void {
                 return;
         }
         for (const auto& arg : args) {
-                auto container{container_db_manager.get_container(args.front())};
+                auto container{container_db_manager.get_container(arg)};
                 if (container && container->status == ContainerStatus::RUNNING) {
                         auto cgroup_manager{CGroupsManagerCreator::create_cgourps_manager(std::to_string(container->pid),
                                         container->config.cgroups_path)};
@@ -774,7 +774,7 @@ auto CommandLineHandler::unpause(std::span<std::string> args) -> void {
                 return;
         }
         for (const auto& arg : args) {
-                auto container{container_db_manager.get_container(args.front())};
+                auto container{container_db_manager.get_container(arg)};
                 if (container && container->status == ContainerStatus::PAUSED) {
                         auto cgroup_manager{CGroupsManagerCreator::create_cgourps_manager(std::to_string(container->pid),
                                         container->config.cgroups_path)};
